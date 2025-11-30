@@ -17,11 +17,14 @@ public class BookHelper {
         session.getTransaction().commit();
     }
 
-    public void updateBook(Book book) {
+    public void updateBook(int id, String name) {
         Session session = factory.openSession();
         session.beginTransaction();
-        session.merge(book);
+        Book book = new Book();
+        book.setAuthor_id(id);
+        book.setName(name);
         session.getTransaction().commit();
+        System.out.println("New book title by Id: " + id + " is " + name);
     }
 
     public List<Book> getAllBooks() {
@@ -39,4 +42,5 @@ public class BookHelper {
         session.getTransaction().commit();
         return book;
     }
+
 }

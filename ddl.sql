@@ -7,12 +7,14 @@ DROP TABLE book;
 
 CREATE TABLE author
 (
-    id INT(11) PRIMARY KEY NOT NULL AUTO_INCREMENT,
-    name VARCHAR(45)
+    id INT(11) AUTO_INCREMENT NOT NULL,
+    name VARCHAR(45),
+    primary key(id)
 );
 CREATE TABLE book
 (
-    id INT(11) PRIMARY KEY NOT NULL AUTO_INCREMENT,
+    id int(11) NOT NULL AUTO_INCREMENT,
     name VARCHAR(45),
-    author_id INT(11)
+    author_id int(11),
+    primary key(id)
 );
