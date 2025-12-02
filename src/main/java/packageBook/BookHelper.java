@@ -17,12 +17,13 @@ public class BookHelper {
         session.getTransaction().commit();
     }
 
-    public void updateBook(int id, String name) {
+    public void updateBook(long id, String name) {
         Session session = factory.openSession();
         session.beginTransaction();
         Book book = new Book();
-        book.setAuthor_id(id);
+        book.setId(id);
         book.setName(name);
+        session.merge(book);
         session.getTransaction().commit();
         System.out.println("New book title by Id: " + id + " is " + name);
     }
