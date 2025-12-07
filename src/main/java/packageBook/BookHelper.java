@@ -1,5 +1,7 @@
 package packageBook;
 
+
+import entity.Author;
 import entity.Book;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -13,6 +15,8 @@ public class BookHelper {
     public void addBook(Book book) {
         Session session = factory.openSession();
         session.beginTransaction();
+        Author author = session.merge(book.getAuthor());
+        book.setAuthor(author);
         session.persist(book);
         session.getTransaction().commit();
     }
@@ -44,4 +48,14 @@ public class BookHelper {
         return book;
     }
 
+    public void bookByNameAuthor(String bookName, String authorName) {
+        Session session = factory.openSession();
+        session.beginTransaction();
+        Object[] result = session.createQuery("SELECT b.name, a.name FROM Book b JOIN b.author a WHERE b.name = :bookName AND a.name = :authorName",  Object[].class)
+                .setParameter("bookName", bookName)
+                .setParameter("authorName", authorName)
+                .uniqueResult();
+        session.getTransaction().commit();
+        System.out.println("Book name=" + result[0] + ", Author=" + result[1]);
+    }
 }

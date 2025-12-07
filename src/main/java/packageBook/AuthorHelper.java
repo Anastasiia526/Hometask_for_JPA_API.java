@@ -61,22 +61,22 @@ public class AuthorHelper {
 //        author1.setName("Gogol4444");
 //        author1.setLastName("Mikola");
 
-        Author author1 = new Author();
-        author1.setName(author.getName());
+//        Author author1 = new Author();
+//        author1.setName(author.getName());
 
         session.beginTransaction();
 
-        for (int i = 0; i < 200; i++) {
-            Author author2 = new Author();
-            author2.setName(author.getName());
-            session.persist(author2);
-            if (i % 10 == 0) {
-                session.flush();
+//        for (int i = 0; i < 200; i++) {
+//            Author author2 = new Author();
+//            author2.setName(author.getName());
+//            session.persist(author2);
+//            if (i % 10 == 0) {
+//                session.flush();
+//
+//            }
+//        }
 
-            }
-        }
-
-//        session.save(author1); // сгенерит ID и вставит в объект
+        session.persist(author); // сгенерит ID и вставит в объект
 
 
 //        for (int i = 0; i < 2000; i++){
