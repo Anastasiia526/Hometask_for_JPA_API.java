@@ -4,7 +4,6 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.hibernate.annotations.DynamicUpdate;
 
 import java.util.Set;
 
@@ -12,7 +11,7 @@ import java.util.Set;
 @Setter
 @Entity
 @NoArgsConstructor
-@DynamicUpdate
+@Table(name = "author")
 public class Author {
 
     @Id
@@ -20,16 +19,22 @@ public class Author {
     private long id;
 
     private String name;
+    @Column(name = "last_name")
+    private String lastName;
 
-    public Author(String name) {
+    public Author(String name, String lastName) {
         this.name = name;
+        this.lastName = lastName;
     }
+
+    @OneToMany(mappedBy = "author", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private Set<Book> books;
 
     @Override
     public String toString() {
         return "Author{" +
-                "id=" + id +
-                ", name='" + name + '\'' +
+                "name='" + name + '\'' +
+                ", lastName='" + lastName + '\'' +
                 '}';
     }
 }

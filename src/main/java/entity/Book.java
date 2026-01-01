@@ -9,14 +9,14 @@ import org.hibernate.annotations.DynamicUpdate;
 @Getter
 @Setter
 @Entity
-@DynamicUpdate
+@Table(name = "book")
 public class Book {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "author_id", nullable = false)
     private Author author;
 
@@ -26,7 +26,6 @@ public class Book {
     @Override
     public String toString() {
         return "Book{" +
-                "id=" + id +
                 ", name='" + name +
                 '}';
     }
